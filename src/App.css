@@ -1486,11 +1486,13 @@ button.lang-btn {
 
 /* ============ LOGO (Parky) ============ */
 .logo {
-  position: relative;
-  display: inline-block;
+  --logo-ink: var(--navy);
+  --logo-fill: #f6f6f9;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   direction: ltr;
   line-height: 1;
-  padding-bottom: 11px;
   flex-shrink: 0;
 }
 
@@ -1500,29 +1502,54 @@ button.lang-btn {
 
 .logo-word {
   font-family: "Montserrat", "IBM Plex Sans Arabic", sans-serif;
-  font-weight: 900;
-  font-style: italic;
-  font-size: 32px;
-  letter-spacing: -1px;
-  color: var(--navy);
+  font-weight: 800;
+  font-style: normal;
+  font-size: 27px;
+  letter-spacing: -0.5px;
+  color: var(--logo-ink);
 }
 
-.logo-swoosh {
-  position: absolute;
-  left: 4%;
-  bottom: 0;
-  width: 92%;
-  height: 12px;
+.logo-mark {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
 }
 
-.logo-light .logo-word {
-  color: #fff;
+.logo-mark .box {
+  fill: var(--logo-fill);
+  stroke: var(--logo-ink);
+  stroke-width: 3;
+}
+
+.logo-mark .arc {
+  fill: none;
+  stroke: var(--yellow);
+  stroke-width: 4.5;
+  stroke-linecap: round;
+}
+
+.logo-mark .p {
+  fill: var(--logo-ink);
+}
+
+.logo-light {
+  --logo-ink: #fff;
+  --logo-fill: rgba(255, 255, 255, 0.08);
+}
+
+.footer-brand .logo {
+  display: inline-flex;
+  flex-wrap: nowrap;
 }
 
 .footer-brand .logo-word {
-  font-size: 38px;
+  font-size: 32px;
 }
 
+.footer-brand .logo-mark {
+  width: 62px;
+  height: 62px;
+}
 /* ============ NAV: خط صغير تحت الرابط الحالي ============ */
 .nav-links a,
 .nav-links a.active {
@@ -2059,4 +2086,64 @@ button.lang-btn {
     height: 230px;
     background-position: 42% center;
   }
+}
+
+
+/* أزرار المتاجر في النص على الموبايل والتابلت */
+@media (max-width: 820px) {
+  .store-btns {
+    justify-content: center;
+  }
+
+  .store-btn {
+    flex: 1 1 0;
+    max-width: 190px;
+    text-align: center;
+  }
+}
+
+
+
+
+/* أزرار الهيرو على الموبايل: جنب بعض، والكلام في النص */
+@media (max-width: 650px) {
+  .hero-buttons {
+    flex-wrap: nowrap;
+    gap: 10px;
+  }
+
+  .hero-buttons .primary-btn,
+  .hero-buttons .secondary-btn {
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    white-space: nowrap;
+    padding: 12px 10px;
+    font-size: 13px;
+  }
+}
+
+
+
+
+/* اسم الحارس والوردية بتاعته أقرب لبعض */
+.guard-head {
+  gap: 12px;
+}
+
+.guard-head strong {
+  line-height: 1.3;
+}
+
+.guard-head small {
+  display: block;
+  line-height: 1.4;
+  margin-top: 2px;
+}
+
+.guard-stats small {
+  display: block;
+  line-height: 1.35;
 }
