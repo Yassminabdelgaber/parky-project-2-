@@ -26,17 +26,28 @@ const socials = [
   { label: "LinkedIn", text: "in", href: "https://linkedin.com/" },
 ];
 
-// اللوجو: كلمة Parky بخط عريض مائل + الخط الأصفر المنحني تحتها
+
+// اللوجو: كلمة Parky + أيقونة مربع فيه حرف P
 function Logo({ light }) {
   return (
     <Link to="/" className={light ? "logo logo-light" : "logo"} aria-label="Parky">
       <span className="logo-word">Parky</span>
-      <svg className="logo-swoosh" viewBox="0 0 120 20" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M2 19 C 25 9, 70 3, 117 4 C 75 6, 35 11, 2 19 Z" fill="#ffb400" />
+      <svg className="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+        <g transform="rotate(-7 32 32)">
+          <rect className="box" x="9" y="9" width="46" height="46" rx="13" />
+          <path className="arc" d="M24 9H42C49.5 9 55 14.5 55 22" />
+        </g>
+        <path
+          className="p"
+          fillRule="evenodd"
+          transform="translate(22.5 17.5) skewX(-9) scale(0.78)"
+          d="M0 0H13C20.5 0 25 4.2 25 10.2S20.5 20.4 13 20.4H7.2V30H0Z M7.2 6V14.4H12.2C15.4 14.4 17.8 12.8 17.8 10.2S15.4 6 12.2 6Z"
+        />
       </svg>
     </Link>
   );
 }
+
 
 function getInitialLang() {
   try {
