@@ -1,13 +1,16 @@
+
+2149 lines (1821 loc) · 32.8 KB
 @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&display=swap");
 
 :root {
-  --navy: #0b1a5c;
-  --navy-2: #14267a;
-  --yellow: #ffb400;
-  --muted: #5d6783;
-  --bg: #f3f5fb;
-  --line: #e4e8f3;
+  /* Warm plum + ivory palette inspired by the reference dashboard */
+  --navy: #482840;
+  --navy-2: #603451;
+  --yellow: #E8A58D;
+  --muted: #756B70;
+  --bg: #F1EFE7;
+  --line: #E5E0D6;
 }
 *,
 *::before,
@@ -115,7 +118,7 @@ a {
 }
 
 .nav-links a:hover {
-  color: #e6a817;
+  color: #B97860;
 }
 
 .nav-actions {
@@ -198,7 +201,7 @@ a {
 }
 
 .hero-content > p {
-  color: #d0d6ee;
+  color: #E4D9DF;
   font-size: 15px;
   line-height: 2;
   max-width: 520px;
@@ -236,7 +239,7 @@ a {
 }
 
 /* صورة الهيرو: ضعي صورتك في public/hero-garage.jpg
-   لو مش موجودة بيظهر التدرج الأزرق */
+   لو مش موجودة بيظهر التدرج الموف */
 .hero-visual {
   position: relative;
   height: 700PX;
@@ -244,7 +247,7 @@ a {
   overflow: hidden;
   background:
     url("/hero-garage.jpg") center bottom / cover no-repeat,
-    linear-gradient(180deg, #1a2347 0%, #2a3459 45%, #8a93ab 100%);
+    linear-gradient(180deg, #30202B 0%, #493044 45%, #C7BDAF 100%);
 }
 
 .dash-card {
@@ -273,8 +276,8 @@ a {
 .live-status {
   font-size: 10px;
   font-weight: 600;
-  color: #14703a;
-  background: #d9f5e1;
+  color: #65734F;
+  background: #E0E3D1;
   padding: 2px 10px;
   border-radius: 999px;
 }
@@ -285,7 +288,7 @@ a {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #14a04a;
+  background: #87936D;
   margin-inline-end: 5px;
 }
 
@@ -305,7 +308,7 @@ a {
   display: block;
   font-size: 19px;
   line-height: 1.3;
-  color: #1f5fe0;
+  color: #76506B;
 }
 
 .dash-stats small {
@@ -323,11 +326,11 @@ a {
 .dash-spots i {
   height: 32px;
   border-radius: 7px;
-  background: #d9f5e1;
+  background: #E0E3D1;
 }
 
 .dash-spots i.busy {
-  background: #fdf0c9;
+  background: #F3E4D8;
 }
 
 .dash-note {
@@ -398,7 +401,7 @@ a {
   margin-bottom: 18px;
   background:
     url("/garage-gate.jpg") center / cover no-repeat,
-    linear-gradient(180deg, #bcd3ea 0%, #e7d9bd 55%, #7b8191 100%);
+    linear-gradient(180deg, #E9E3D7 0%, #E8C9B8 55%, #8A7B80 100%);
 }
 
 .steps-grid {
@@ -446,7 +449,7 @@ a {
 .footer small {
   display: block;
   margin-top: 12px;
-  color: #8d9ab0;
+  color: #B7A9AC;
   font-size: 11px;
 }
 
@@ -500,7 +503,7 @@ a {
 }
 
 .features-dark .section-heading p {
-  color: #c3cbea;
+  color: #D8CDD4;
   font-size: 12px;
 }
 
@@ -529,8 +532,8 @@ a {
 
 .admin-tag {
   display: inline-block;
-  background: #fdf0c9;
-  color: #8a5a00;
+  background: #F3E4D8;
+  color: #98664F;
   font-size: 10px;
   font-weight: 600;
   padding: 4px 14px;
@@ -572,7 +575,7 @@ a {
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: #1f5fe0;
+  background: #76506B;
   color: #fff;
   font-size: 11px;
 }
@@ -635,8 +638,8 @@ a {
 .guard-badge {
   font-size: 9px;
   font-weight: 600;
-  color: #14703a;
-  background: #d9f5e1;
+  color: #65734F;
+  background: #E0E3D1;
   padding: 3px 10px;
   border-radius: 999px;
 }
@@ -662,8 +665,8 @@ a {
   color: var(--navy);
 }
 
-.guard-stats strong.blue { color: #1f5fe0; }
-.guard-stats strong.brown { color: #8a5a00; }
+.guard-stats strong.blue { color: #76506B; }
+.guard-stats strong.brown { color: #98664F; }
 
 .guard-stats small {
   font-size: 8px;
@@ -682,7 +685,7 @@ a {
 }
 
 .guard-log small {
-  color: #8993a5;
+  color: #9B8E91;
   font-weight: 400;
   direction: ltr;
 }
@@ -736,7 +739,7 @@ a {
 .mini-card p {
   font-size: 10px;
   line-height: 1.9;
-  color: #c3cbea;
+  color: #D8CDD4;
 }
 
 /* ============ GROWTH (LIGHT) ============ */
@@ -899,7 +902,7 @@ a {
 }
 
 .tech-section .section-heading p {
-  color: #c3cbea;
+  color: #D8CDD4;
   font-size: 11px;
   max-width: 700px;
 }
@@ -1010,7 +1013,7 @@ a {
 }
 
 .field input::placeholder {
-  color: #8993a5;
+  color: #9B8E91;
 }
 
 .field input:focus,
@@ -1040,8 +1043,8 @@ a {
 }
 
 .join-done {
-  background: #d9f5e1;
-  color: #14703a;
+  background: #E0E3D1;
+  color: #65734F;
   border-radius: 10px;
   padding: 16px;
   font-size: 12px;
@@ -1191,8 +1194,8 @@ a {
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: #e8efff;
-  color: #1f5fe0;
+  background: #EAE4DC;
+  color: #76506B;
   font-size: 10px;
 }
 
@@ -1242,7 +1245,7 @@ a {
 .qr-link {
   font-size: 8px;
   font-weight: 600;
-  color: #1f5fe0;
+  color: #76506B;
 }
 
 .app-note {
@@ -1342,7 +1345,7 @@ html {
 
 .footer-cta p {
   font-size: 10px;
-  color: #c3cbea;
+  color: #D8CDD4;
 }
 
 .footer-grid {
@@ -1362,7 +1365,7 @@ html {
 .footer-brand p {
   font-size: 10px;
   line-height: 1.9;
-  color: #c3cbea;
+  color: #D8CDD4;
   margin: 14px 0 16px;
   max-width: 280px;
 }
@@ -1417,7 +1420,7 @@ html {
 .footer-col a,
 .footer-col li > span:last-child {
   font-size: 10px;
-  color: #d0d6ee;
+  color: #E4D9DF;
 }
 
 .footer-col a:hover {
@@ -1443,7 +1446,7 @@ html {
   flex-wrap: wrap;
   padding-top: 20px;
   font-size: 9px;
-  color: #c3cbea;
+  color: #D8CDD4;
 }
 
 .legal {
@@ -1487,7 +1490,7 @@ button.lang-btn {
 /* ============ LOGO (Parky) ============ */
 .logo {
   --logo-ink: var(--navy);
-  --logo-fill: #f6f6f9;
+  --logo-fill: #F8F6F1;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -1636,7 +1639,7 @@ button.lang-btn {
 .help-card p {
   font-size: 9px;
   line-height: 1.8;
-  color: #c3cbea;
+  color: #D8CDD4;
   margin-bottom: 10px;
 }
 
@@ -1679,8 +1682,8 @@ button.lang-btn {
   display: grid;
   place-items: center;
   border-radius: 6px;
-  background: #fdf0c9;
-  color: #8a5a00;
+  background: #F3E4D8;
+  color: #98664F;
   font-size: 10px;
   font-weight: 700;
 }
@@ -1688,7 +1691,7 @@ button.lang-btn {
 .legal-block p {
   font-size: 10px;
   line-height: 2;
-  color: #3b4566;
+  color: #594650;
   margin-bottom: 8px;
 }
 
@@ -1704,7 +1707,7 @@ button.lang-btn {
   gap: 10px;
   font-size: 10px;
   line-height: 1.9;
-  color: #3b4566;
+  color: #594650;
 }
 
 .legal-block li::before {
@@ -1788,7 +1791,7 @@ button.lang-btn {
   }
 
   .nav-panel .nav-links a.active {
-    color: #b07a00;
+    color: #A56F5A;
     font-weight: 700;
   }
 
@@ -2147,3 +2150,23 @@ button.lang-btn {
   display: block;
   line-height: 1.35;
 }
+
+
+/* ============ GLOBAL COLOR POLISH ============ */
+:root {
+  --navy: #482840;
+  --navy-2: #603451;
+  --yellow: #E8A58D;
+  --muted: #756B70;
+  --bg: #F1EFE7;
+  --line: #E5E0D6;
+  --plum: #482840;
+  --plum-soft: #76506B;
+  --ivory: #F8F6F1;
+  --sage: #E0E3D1;
+  --peach: #E8A58D;
+}
+body, .website { background-color: var(--ivory); color: var(--navy); }
+.benefits-section, .growth-section, .start-section, .faq-section, .navbar { background-color: var(--ivory); }
+.admin-card, .dash-card, .dash-note, .join-card, .app-card, .legal-card, .step-card, .growth-card, .toc-card { background-color: #fff; }
+button, .nav-button, .primary-btn, .join-submit, .guard-qr { transition: background-color .2s ease, color .2s ease, border-color .2s ease; }
