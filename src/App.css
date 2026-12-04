@@ -1,14 +1,13 @@
 
 @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&display=swap");
-
 :root {
   --navy: #4A1424;
   --navy-2: #6B1F36;
-  --cta: #E995A3;
-  --cta-hover: #DB7C8D;
-  --cta-light: #F4B8C2;
-  --cta-text: #4A1424;
+  --cta: #2FA396;
+  --cta-hover: #25897E;
+  --cta-light: #5FD0C2;
+  --cta-text: #FFFFFF;
   --muted: #7A6468;
   --bg: #F6EFEA;
   --line: #E8DAD4;
@@ -22,27 +21,6 @@
   --on-dark-2: #CDB0B7;
   --placeholder: #9C8A8E;
   --body-text: #55393F;
-}
-
-
-.nav-button,
-.primary-btn,
-.join-submit,
-.guard-qr,
-.dark-btn.cta,
-.footer-cta a,
-.footer-cta button {
-  background: var(--cta) !important;
-  color: var(--cta-text) !important;
-}
-
-.nav-button:hover,
-.primary-btn:hover,
-.join-submit:hover,
-.guard-qr:hover,
-.footer-cta a:hover,
-.footer-cta button:hover {
-  background: var(--cta-hover) !important;
 }
 
 
