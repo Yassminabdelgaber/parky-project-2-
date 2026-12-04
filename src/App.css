@@ -24,6 +24,28 @@
   --body-text: #55393F;
 }
 
+
+.nav-button,
+.primary-btn,
+.join-submit,
+.guard-qr,
+.dark-btn.cta,
+.footer-cta a,
+.footer-cta button {
+  background: var(--cta) !important;
+  color: var(--cta-text) !important;
+}
+
+.nav-button:hover,
+.primary-btn:hover,
+.join-submit:hover,
+.guard-qr:hover,
+.footer-cta a:hover,
+.footer-cta button:hover {
+  background: var(--cta-hover) !important;
+}
+
+
 *,
 *::before,
 *::after {
@@ -780,8 +802,13 @@ a {
   width: 28px;
   height: 4px;
   border-radius: 2px;
-  background: var(--bar);
+  background: var(--cta);
 }
+
+
+.growth-card:nth-child(1)::before { background: var(--cta); }
+.growth-card:nth-child(2)::before { background: var(--accent); }
+.growth-card:nth-child(3)::before { background: var(--navy-2); }
 
 .growth-card h3 {
   font-size: 14px;
@@ -1279,7 +1306,8 @@ a {
 }
 
 .head-pill {
-  background: var(--navy-2);
+  background: var(--cta);
+  color: var(--cta-text);
   font-size: 9px;
   font-weight: 600;
   padding: 5px 16px;
