@@ -3,12 +3,23 @@
 @import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&display=swap");
 
 :root {
-  --navy: #12372F;
-  --navy-2: #1D4A40;
-  --yellow: #F2A65A;
-  --muted: #627A73;
-  --bg: #EEF3EF;
-  --line: #D8E3DC;
+  --navy: #4A1424;        /* برجندي غامق: الخلفيات والعناوين */
+  --navy-2: #6B1F36;      /* كروت وعناصر على الغامق */
+  --yellow: #E3A857;      /* دهبي: الأزرار والتمييز */
+  --muted: #7A6468;
+  --bg: #F6EFEA;
+  --line: #E8DAD4;
+
+  /* ألوان كانت مكتوبة يدوي */
+  --accent: #8C2F4B;      /* بدل #754C69 */
+  --accent-hover: #C9784F;/* بدل #C9826D */
+  --soft: #F7E3E3;        /* بدل #F6E5DC */
+  --ok-bg: #E0EBDD;       /* بدل #E1E3D2 */
+  --ok: #5E8C61;          /* بدل #89936F */
+  --on-dark: #EAD8DC;     /* بدل #E8DFE5 و #D9CDD6 */
+  --on-dark-2: #CDB0B7;   /* بدل #C7B9C1 */
+  --placeholder: #9C8A8E; /* بدل #92868D */
+  --body-text: #55393F;   /* بدل #51434E */
 }
 *,
 *::before,
