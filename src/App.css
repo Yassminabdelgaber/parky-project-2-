@@ -5,17 +5,15 @@
 :root {
   --navy: #4A1424;
   --navy-2: #6B1F36;
-  --cta: #2FA396;          /* تيل للأزرار والتمييز */
-  --cta-hover: #25897E;
-  --cta-text: #FFFFFF;     /* نص الأزرار */
-  --cta-light: #5FD0C2;    /* تيل فاتح للنصوص الصغيرة على الغامق */
+  --cta: #E995A3;          /* كان --yellow */
+  --cta-hover: #DB7C8D;
   --muted: #7A6468;
   --bg: #F6EFEA;
   --line: #E8DAD4;
 
   --accent: #8C2F4B;
-  --accent-hover: #B5546D;
-  --soft: #F8E4E7;
+  --accent-hover: #B5546D; /* كان برتقالي، بقى من نفس العيلة */
+  --soft: #F8E4E7;         /* وردي فاتح جداً */
   --ok-bg: #E0EBDD;
   --ok: #5E8C61;
   --on-dark: #EAD8DC;
@@ -861,7 +859,7 @@ a {
   height: 28px;
   border-radius: 8px;
   background: var(--navy);
-  color: var(--yellow);
+  color: var(--yellow);   /* ← ده السطر اللي بوظ */
   font-size: 10px;
   font-weight: 700;
   margin-bottom: 10px;
