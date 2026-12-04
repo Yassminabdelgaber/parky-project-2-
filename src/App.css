@@ -5,15 +5,17 @@
 :root {
   --navy: #4A1424;
   --navy-2: #6B1F36;
-  --cta: #E995A3;          /* كان --yellow */
-  --cta-hover: #DB7C8D;
+  --cta: #2FA396;          /* تيل للأزرار والتمييز */
+  --cta-hover: #25897E;
+  --cta-text: #FFFFFF;     /* نص الأزرار */
+  --cta-light: #5FD0C2;    /* تيل فاتح للنصوص الصغيرة على الغامق */
   --muted: #7A6468;
   --bg: #F6EFEA;
   --line: #E8DAD4;
 
   --accent: #8C2F4B;
-  --accent-hover: #B5546D; /* كان برتقالي، بقى من نفس العيلة */
-  --soft: #F8E4E7;         /* وردي فاتح جداً */
+  --accent-hover: #B5546D;
+  --soft: #F8E4E7;
   --ok-bg: #E0EBDD;
   --ok: #5E8C61;
   --on-dark: #EAD8DC;
@@ -64,6 +66,7 @@ a {
 }
 
 /* ============ NAVBAR ============ */
+/* ============ NAVBAR ============ */
 .navbar {
   min-height: 62px;
   padding: 0 8%;
@@ -94,18 +97,6 @@ a {
   flex-shrink: 0;
 }
 
-.logo::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 2px;
-  height: 3px;
-  background: var(--yellow);
-  border-radius: 2px;
-  transform: skewX(-20deg);
-}
-
 .nav-links {
   display: flex;
   align-items: center;
@@ -123,11 +114,10 @@ a {
 
 .nav-links a.active {
   font-weight: 700;
-  border-bottom-color: var(--yellow);
 }
 
 .nav-links a:hover {
-  color: #C9826D;
+  color: var(--accent-hover);
 }
 
 .nav-actions {
@@ -148,12 +138,8 @@ a {
 }
 
 .nav-button {
-  background: var(--yellow);
-  color: var(--navy);
-}
-
-.nav-button:hover {
-  filter: brightness(0.95);
+  background: var(--cta);
+  color: var(--cta-text);
 }
 
 .outline-btn,
@@ -251,12 +237,12 @@ a {
    لو مش موجودة بيظهر التدرج الأزرق */
 .hero-visual {
   position: relative;
-  height: 700PX;
+  height: 700px;
   border-radius: 26px;
   overflow: hidden;
   background:
     url("/hero-garage.jpg") center bottom / cover no-repeat,
-    linear-gradient(180deg, #382333 0%, #684B5D 45%, #D8C8BD 100%);
+    linear-gradient(180deg, #2E0C17 0%, #6B1F36 45%, #E3CFC8 100%);
 }
 
 .dash-card {
