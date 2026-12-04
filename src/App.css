@@ -3,12 +3,12 @@
 @import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&display=swap");
 
 :root {
-  --navy: #12372F;
-  --navy-2: #1D4A40;
-  --yellow: #F2A65A;
-  --muted: #627A73;
-  --bg: #EEF3EF;
-  --line: #D8E3DC;
+  --navy: #14101A;
+  --navy-2: #221B2B;
+  --yellow: #F0A98E;
+  --muted: #A89BAA;
+  --bg: #1B1522;
+  --line: #3A2F45;
 }
 *,
 *::before,
