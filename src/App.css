@@ -3,12 +3,12 @@
 @import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&display=swap");
 
 :root {
-  --navy: #4B2942;
-  --navy-2: #603451;
-  --yellow: #E8A58D;
-  --muted: #786D76;
-  --bg: #F2F0E8;
-  --line: #E6E0D9;
+  --navy: #3A1D33;     /* أغمق من #4B2942 */
+  --navy-2: #502A47;
+  --yellow: #E8956F;   /* خوخي/مرجاني أقوى */
+  --muted: #6A5C68;    /* أغمق عشان النص الصغير يتقري */
+  --bg: #EFEAE0;
+  --line: #DDD4C8;
 }
 *,
 *::before,
