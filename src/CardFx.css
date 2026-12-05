@@ -1,0 +1,134 @@
+/* ============ CARDS FX (dark burgundy) ============
+   مستورد في App.jsx بعد App.css
+   JS بيضيف الكلاسات: fx-grid / fx-card / fx-in
+======================================================= */
+
+@property --a {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: true;
+}
+@keyframes fxSpin {
+  to { --a: 360deg; }
+}
+
+.website { --fx-dir: 1; }
+.website[dir="ltr"] { --fx-dir: -1; }
+
+.fx-grid { animation: fxSpin 3s linear infinite; }
+
+/* ---------- الكارت الغامق ---------- */
+.fx-grid .fx-card {
+  --mx: 50%;
+  --my: 50%;
+  --rx: 0deg;
+  --ry: 0deg;
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(160deg, #5e1432 0%, #3a0b1d 70%, #2e0818 100%);
+  border: 1px solid rgba(235, 198, 207, 0.16);
+  color: #fff;
+  box-shadow: 0 14px 30px -20px rgba(46, 8, 24, 0.7);
+}
+.fx-grid .fx-card h3 { color: #fff; }
+.fx-grid .fx-card p { color: #d9cdd6; }
+
+/* مخفية لحد ما الجريد يظهر */
+.fx-grid:not(.fx-in) .fx-card { opacity: 0; }
+
+/* ألوان الخط الصغير فوق الكروت (growth) */
+.fx-grid .fx-card:nth-child(1)::before { background: var(--cta); }
+.fx-grid .fx-card:nth-child(2)::before { background: var(--cta-light); }
+.fx-grid .fx-card:nth-child(3)::before { background: var(--rose-gold); }
+
+/* رقم الخطوة (start) */
+.fx-grid .fx-card .start-num {
+  background: linear-gradient(135deg, #ebc6cf, #d9a3b0);
+  color: var(--navy);
+}
+
+/* ---------- دخول 3 كروت: يتفردوا من النص ---------- */
+@keyframes fxFan {
+  from {
+    opacity: 0;
+    transform: perspective(900px)
+      translateX(calc(var(--fx-x) * var(--fx-dir))) translateY(36px)
+      rotateY(calc(var(--fx-spin) * var(--fx-dir))) scale(0.84);
+  }
+}
+.fx-three.fx-in .fx-card {
+  animation: fxFan 1s cubic-bezier(0.2, 0.9, 0.25, 1.08) backwards;
+}
+.fx-three .fx-card:nth-child(1) { --fx-x: -106%; --fx-spin: 60deg;  animation-delay: 0.28s; }
+.fx-three .fx-card:nth-child(2) { --fx-x: 0%;    --fx-spin: -80deg; animation-delay: 0s; }
+.fx-three .fx-card:nth-child(3) { --fx-x: 106%;  --fx-spin: -60deg; animation-delay: 0.14s; }
+
+/* ---------- دخول 4 كروت: قلب لفوق + رقم بيطلع بالدور ---------- */
+@keyframes fxFlip {
+  from {
+    opacity: 0;
+    transform: perspective(700px) rotateX(-70deg) translateY(30px);
+  }
+}
+@keyframes fxPop {
+  from { transform: scale(0) rotate(-25deg); }
+}
+.fx-four.fx-in .fx-card {
+  animation: fxFlip 0.8s cubic-bezier(0.2, 0.9, 0.3, 1.1) backwards;
+  animation-delay: calc(var(--i) * 0.16s);
+}
+.fx-four.fx-in .fx-card .start-num {
+  animation: fxPop 0.6s cubic-bezier(0.2, 1.6, 0.4, 1) backwards;
+  animation-delay: calc(var(--i) * 0.16s + 0.1s);
+}
+
+/* ---------- إضاءة وردية بتتبع الماوس ---------- */
+.fx-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    240px circle at var(--mx) var(--my),
+    rgba(217, 163, 176, 0.28),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.fx-card:hover::after { opacity: 1; }
+
+/* ---------- Hover: ميلان 3D + حدود وردية دوّارة ---------- */
+.fx-grid .fx-card:hover {
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-6px);
+  transition: transform 0.15s ease-out, box-shadow 0.35s ease;
+  box-shadow: 0 28px 46px -22px rgba(46, 8, 24, 0.85);
+  border-color: transparent;
+  background:
+    linear-gradient(160deg, #5e1432 0%, #3a0b1d 70%, #2e0818 100%) padding-box,
+    conic-gradient(
+        from var(--a),
+        rgba(235, 198, 207, 0.12) 0 50%,
+        var(--cta) 82%,
+        #fff 94%,
+        rgba(235, 198, 207, 0.12) 100%
+      )
+      border-box;
+}
+.fx-grid .fx-card:hover h3 {
+  color: var(--cta-light);
+  transform: translateX(calc(var(--fx-dir) * 6px));
+}
+.fx-grid .fx-card:hover p { color: #fff; }
+.fx-card h3 { transition: color 0.28s ease, transform 0.3s ease; }
+
+/* الخط الصغير بيطول */
+.fx-card::before { transition: width 0.5s cubic-bezier(0.2, 0.9, 0.25, 1.2); }
+.fx-card:hover::before { width: 110px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-grid:not(.fx-in) .fx-card { opacity: 1; }
+  .fx-grid .fx-card:hover { transform: none; }
+}
